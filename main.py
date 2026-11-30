@@ -1,3 +1,4 @@
+import sys
 from src.manager import Manager
 from src.models import Parameters
 
@@ -66,6 +67,15 @@ def display_tenants(manager):
 if __name__ == '__main__':
     parameters = Parameters()
     manager = Manager(parameters)
+
+    if len(sys.argv) >= 4:
+        apartment_key = sys.argv[1]
+        year = int(sys.argv[2])
+        month = int(sys.argv[3])
+        manager.bills = [bill for bill in manager.bills if bill.settlement_month == month and bill.settlement_year == year and bill.apartment == apartment_key]
+        manager.apartments = {key:value for (key, value) in manager.apartments.items() if value.key == apartment_key}
+        manager.tenants = {key:value for (key, value) in manager.tenants.items() if value.apartment == apartment_key}
+        manager.transfers = [transfer for transfer in manager.transfers if transfer.settlement_month == month and transfer.settlement_year]
 
     display_apartments(manager)
     display_tenants(manager)

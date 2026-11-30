@@ -1,5 +1,6 @@
 from src.models import Apartment, Bill, Parameters, Tenant, TenantSettlement, Transfer, ApartmentSettlement
 from typing import List, Tuple
+from math import ceil
 
 class Manager:
     def __init__(self, parameters: Parameters):
@@ -71,4 +72,8 @@ class Manager:
             )
         for tenant in tenants_in_apartment ] 
     
+    def get_tax(self, year: int, month: int, tax_rate) -> int:
+        if month < 1 or month > 12:
+            raise ValueError("Month must be between 1 and 12")
+        return sum([ceil(bill.amount_pln * tax_rate) for bill in self.bills if bill.settlement_month == month and bill.settlement_year == year]) 
     
